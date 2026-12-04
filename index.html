@@ -386,6 +386,7 @@ button{-webkit-tap-highlight-color:transparent}
 .ld-feat{display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:start;padding:22px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}
 .ld-feat:first-child{grid-column:span 2}
 .ld-feat .ic{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--surface-2);color:var(--text);font-family:var(--mono);font-weight:600;font-size:14px;border:1px solid var(--border)}
+.ld-pillar .ic svg,.ld-feat .ic svg{width:20px;height:20px}
 .ld-feat .tag{display:inline-block;margin-bottom:8px;font-size:12px;color:var(--faint)}
 .ld-feat strong{display:block;font-size:16.5px;letter-spacing:-.2px;margin-bottom:6px;font-weight:600}
 .ld-feat span.d{display:block;font-size:13.5px;color:var(--muted);line-height:1.6}
@@ -2031,21 +2032,15 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && is
 (() => {
 "use strict";
 
-const ED_KEY = "aether_edition_v1", ENTER_KEY = "aether_entered_v1", DAILY_KEY = "aether_daily_v1";
+const ENTER_KEY = "aether_entered_v1", DAILY_KEY = "aether_daily_v1";
 const LAUNCH = new Date(2026, 9, 16);   // challenge #1
 
 /* ---------------- Messaging ---------------- */
 const WHY = "Aether is an AI for people who build things: capable chat and coding models you can use without a real-money purchase.";
-const EDITIONS = {
-  general: { label: "General Edition", slogan: ["Made for all you say,", "within reach."],
-    cta: "Start chatting", note: "Guests can try Aether Everyday instantly. Log in to unlock every model.", model: "aether-everyday" },
-  coder:   { label: "Coder Edition", slogan: ["Coding? Workloads", "now lighter with Aether."],
-    cta: "Open Coder Edition", note: "Log in to unlock the Coder models.", model: "aether-everyday" }
-};
 const PILLARS = [
-  ["B", "Built for builders", "Made for people who ship: developers, makers and tinkerers who want an AI that keeps up."],
-  ["∞", "Capable, not gated", "Strong models without a required real-money purchase. Create an account and start."],
-  ["{ }", "Coder-ready", "Dedicated coding models for the code you are working on."]
+  [`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>`, "Built for builders", "Made for people who ship: developers, makers and tinkerers who want an AI that keeps up."],
+  [`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>`, "Capable, not gated", "Strong models without a required real-money purchase. Create an account and start."],
+  [`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>`, "Coder-ready", "Dedicated coding models for the code you are working on."]
 ];
 
 /* ---------------- Daily challenge bank ---------------- */
@@ -2112,13 +2107,12 @@ const level = s => Math.floor(s.xp / XP_PER_LEVEL) + 1;
 })();
 
 /* ---------------- Landing ---------------- */
-let edition = localStorage.getItem(ED_KEY) === "coder" ? "coder" : "general";
 
 /* Feature cards. Each gating note matches the code: Syntax Code needs an account, images need login plus a vision model, files need login. */
 const FEATURES = [
-  { ic: "▤", tag: "Account", t: "Send documents", d: "Attach up to 4 text, Word or PDF files per message, 8 MB each." },
-  { ic: "⌕", tag: "Web search", t: "Answers with sources", d: "When Aether searches the web, each link comes back as a source card, so you can check the page yourself." },
-  { ic: "⇩", tag: "Every chat", t: "Keep and export", d: "Export any conversation as a text file. Signed-in chats sync across sessions." }
+  { ic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>`, tag: "Account", t: "Send documents", d: "Attach up to 4 text, Word or PDF files per message, 8 MB each." },
+  { ic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`, tag: "Web search", t: "Answers with sources", d: "When Aether searches the web, each link comes back as a source card, so you can check the page yourself." },
+  { ic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>`, tag: "Every chat", t: "Keep and export", d: "Export any conversation as a text file. Signed-in chats sync across sessions." }
 ];
 
 function buildLanding() {
@@ -2133,17 +2127,16 @@ function buildLanding() {
       '<button class="ld-link" id="ldAuth"></button><button class="btn" id="ldAuth2"></button></div></nav>' +
 
       '<section class="ld-hero"><div class="ld-hero-copy">' +
-        '<div class="ld-edition"><div class="seg" id="ldSeg"><button data-ed="general">General</button><button data-ed="coder">Coder</button></div></div>' +
-        '<span class="ld-kicker"><i></i><span id="ldKicker"></span></span>' +
-        '<h1 id="ldSlogan"></h1>' +
+        '<span class="ld-kicker"><i></i>Aether Everyday runs without an account</span>' +
+        '<h1>Ask it. <em>Then build with it.</em></h1>' +
         '<p>' + esc(WHY) + '</p>' +
-        '<div class="ld-cta"><button class="btn" id="ldStart"></button></div>' +
-        '<div class="ld-note" id="ldNote"></div>' +
+        '<div class="ld-cta"><button class="btn" id="ldStart">Start chatting</button></div>' +
+        '<div class="ld-note">Guests can try Aether Everyday instantly. Log in to unlock every model.</div>' +
       '</div>' +
       '<div class="ld-demo" aria-hidden="true"><span class="ld-orb"></span><span class="ld-orb b"></span>' +
         '<div class="ld-demo-win">' +
           '<div class="ld-demo-top"><span></span><span></span><span></span><b>Preview</b></div>' +
-          '<div class="ld-demo-chips" id="ldChips"></div>' +
+          '<div class="ld-demo-chips"><span class="on">Everyday</span><span>Web search</span><span>Files</span></div>' +
           '<div class="ld-demo-input"><p><span id="ldTyped"></span><i class="ld-caret"></i></p><span class="ld-send" id="ldSend">↑</span></div>' +
         '</div>' +
       '</div></section>' +
@@ -2152,7 +2145,7 @@ function buildLanding() {
         '<div class="ld-sec-head reveal"><span class="ld-eyebrow">Why Aether</span><h2>Built for people who ship.</h2>' +
         '<p>Three reasons builders pick it, in the order you will feel them.</p></div>' +
         '<div class="ld-pillars">' +
-          PILLARS.map((p, i) => '<article class="ld-pillar reveal" style="--d:' + (i * 0.1) + 's"><span class="num">0' + (i + 1) + '</span><div class="ic">' + esc(p[0]) + '</div><strong>' + esc(p[1]) + '</strong><span>' + esc(p[2]) + '</span></article>').join("") +
+          PILLARS.map((p, i) => '<article class="ld-pillar reveal" style="--d:' + (i * 0.1) + 's"><span class="num">0' + (i + 1) + '</span><div class="ic">' + p[0] + '</div><strong>' + esc(p[1]) + '</strong><span>' + esc(p[2]) + '</span></article>').join("") +
         '</div>' +
       '</section>' +
 
@@ -2160,22 +2153,21 @@ function buildLanding() {
         '<div class="ld-sec-head reveal"><span class="ld-eyebrow">Inside the app</span><h2>More than a text box.</h2>' +
         '<p>Some tools need an account. Each card says which.</p></div>' +
         '<div class="ld-feats">' +
-          FEATURES.map((f, i) => '<article class="ld-feat reveal" style="--d:' + (i * 0.08) + 's"><div class="ic">' + esc(f.ic) + '</div><div><span class="tag">' + esc(f.tag) + '</span><strong>' + esc(f.t) + '</strong><span class="d">' + esc(f.d) + '</span></div></article>').join("") +
+          FEATURES.map((f, i) => '<article class="ld-feat reveal" style="--d:' + (i * 0.08) + 's"><div class="ic">' + f.ic + '</div><div><span class="tag">' + esc(f.tag) + '</span><strong>' + esc(f.t) + '</strong><span class="d">' + esc(f.d) + '</span></div></article>').join("") +
         '</div>' +
       '</section>' +
 
       '<section class="ld-final reveal">' +
         '<span class="ld-eyebrow">Ready when you are</span>' +
-        '<h2 id="ldFinalH">Pick an edition and start.</h2>' +
+        '<h2>Start with one question.</h2>' +
         '<p>Guests can try Aether Everyday right away. An account unlocks the rest.</p>' +
-        '<div class="ld-cta"><button class="btn" id="ldStart2"></button></div>' +
+        '<div class="ld-cta"><button class="btn" id="ldStart2">Start chatting</button></div>' +
       '</section>' +
 
       '<div class="ld-foot">Aether is experimental and can make mistakes. Check important information.</div>' +
     '</div>';
   document.body.appendChild(el);
 
-  el.querySelectorAll("[data-ed]").forEach(b => b.addEventListener("click", () => setEdition(b.dataset.ed)));
   el.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => { const t = $(b.dataset.jump); if (t) el.scrollTo({ top: t.offsetTop - 40, behavior: "smooth" }); }));
   $("ldStart").addEventListener("click", () => enter(true));
   $("ldStart2").addEventListener("click", () => enter(true));
@@ -2197,15 +2189,8 @@ function buildLanding() {
   startDemo();
 }
 
-/* Preview demo prompts follow the chosen edition. Illustration only: no fake answers are shown. */
-const DEMO_PROMPTS = {
-  general: ["Explain closures like I'm five.", "Brainstorm a weekend side project.", "Review my plan for a study schedule.", "Give me a fun fact about octopuses."],
-  coder: ["Refactor this loop into a map().", "Why does this async call return undefined?", "Write a debounce helper in JavaScript.", "Explain what this regex matches."]
-};
-const DEMO_CHIPS = {
-  general: [["Everyday", true], ["Web search", false], ["Files", false]],
-  coder: [["Coder models", true], ["Files", false], ["Web search", false]]
-};
+/* Preview demo prompts. Illustration only: no fake answers are shown. */
+const DEMO_PROMPTS = ["Explain closures like I'm five.", "Refactor this loop into a map().", "Brainstorm a weekend side project.", "Why does this async call return undefined?"];
 let demoRun = 0;
 function startDemo() {
   const run = ++demoRun;
@@ -2214,8 +2199,7 @@ function startDemo() {
     if (run !== demoRun) return;
     const box = $("ldTyped"), send = $("ldSend");
     if (!box) return;
-    const list = DEMO_PROMPTS[edition] || DEMO_PROMPTS.general;
-    const text = list[pi % list.length];
+    const text = DEMO_PROMPTS[pi % DEMO_PROMPTS.length];
     if (mode === "type") {
       ci = Math.min(ci + 1, text.length);
       box.textContent = text.slice(0, ci);
@@ -2240,41 +2224,14 @@ function renderChallenges() {
   box.querySelectorAll(".reveal").forEach(n => n.classList.add("in"));
 }
 
-function setEdition(ed) {
-  edition = ed; localStorage.setItem(ED_KEY, ed);
-  refreshLanding();
-  startDemo();
-}
-
 function refreshLanding() {
   const el = $("landing"); if (!el) return;
-  const e = EDITIONS[edition];
-  el.dataset.edition = edition;
-  el.querySelectorAll("[data-ed]").forEach(b => b.classList.toggle("active", b.dataset.ed === edition));
-  $("ldKicker").textContent = "Aether · " + e.label;
-  $("ldSlogan").innerHTML = esc(e.slogan[0]) + "<br><em>" + esc(e.slogan[1]) + "</em>";
-  $("ldStart").textContent = e.cta;
-  $("ldStart2").textContent = e.cta;
-  $("ldNote").textContent = e.note;
-  const chips = $("ldChips");
-  if (chips && chips.dataset.edition !== edition) {
-    chips.dataset.edition = edition;
-    chips.innerHTML = DEMO_CHIPS[edition].map(c => '<span class="' + (c[1] ? "on" : "") + '">' + esc(c[0]) + "</span>").join("");
-  }
   const li = isLoggedIn();
   $("ldAuth").textContent = li ? "Log out" : "Log in";
   $("ldAuth2").textContent = li ? "Continue" : "Sign up";
 }
 
-function enter(applyEdition) {
-  if (applyEdition && isLoggedIn() && !thinking) {
-    selectModel(EDITIONS[edition].model);
-    syntaxActive = edition === "coder";
-    localStorage.setItem(SYNTAX_KEY, syntaxActive ? "1" : "0");
-    updateModelUI(); updateComposer();
-  } else if (applyEdition && !isLoggedIn() && edition === "coder") {
-    showToast("Log in to unlock the Coder models");
-  }
+function enter() {
   try { localStorage.setItem(ENTER_KEY, "1"); } catch {}
   const el = $("landing"); if (!el) return;
   el.classList.add("leaving");
