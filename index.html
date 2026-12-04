@@ -355,7 +355,7 @@ button{-webkit-tap-highlight-color:transparent}
 
 .ld-demo{position:relative}
 .ld-orb{display:none}
-.ld-demo-win{border:1px solid var(--border-strong);border-radius:24px;padding:16px;background:var(--surface)}
+.ld-demo-win{border:1px solid var(--border-strong);border-radius:24px;padding:16px;background:var(--surface);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .ld-demo-top{display:flex;align-items:center;gap:6px;padding:2px 4px 14px;color:var(--muted);font-size:12px;font-weight:500}
 .ld-demo-top span{width:9px;height:9px;border-radius:50%;background:var(--border-strong)}
 .ld-demo-top b{margin-left:auto;font-weight:500;color:var(--faint);font-size:11px}
@@ -367,6 +367,23 @@ button{-webkit-tap-highlight-color:transparent}
 .ld-caret{display:inline-block;width:2px;height:1.1em;margin-left:2px;background:var(--text);vertical-align:-3px;animation:blink 1s steps(2) infinite}
 .ld-send{width:34px;height:34px;min-width:34px;border-radius:50%;background:var(--text);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700}
 
+/* Preview card polish */
+.ld-demo-win{background:linear-gradient(180deg,var(--surface) 0%,var(--surface-2) 100%)}
+.ld-demo-top{padding-bottom:16px}
+.ld-demo-top span{width:8px;height:8px;background:var(--border-strong);opacity:.7}
+.ld-demo-top b{letter-spacing:.02em;color:var(--muted)}
+.ld-demo-chips{margin-bottom:14px}
+.ld-demo-chips span{transition:background .2s,color .2s}
+.ld-demo-input{min-height:84px;border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.ld-demo-input p{font-size:15px;line-height:1.5}
+.ld-send{box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.ld-demo-chips span{background:var(--surface-2);border-color:var(--border-strong);color:var(--muted)}
+.ld-demo-chips span.on{background:rgba(139,124,246,.2);border-color:rgba(139,124,246,.6);color:#d9d4ff}
+.ld-demo{isolation:isolate}
+.ld-demo-top span:nth-child(1){background:#ff6b6b;opacity:.9}
+.ld-demo-top span:nth-child(2){background:#ffc247;opacity:.9}
+.ld-demo-top span:nth-child(3){background:#3ddc84;opacity:.9}
+.ld-demo::before{content:"";position:absolute;inset:-12% -10%;background:radial-gradient(closest-side,rgba(139,124,246,.28),transparent);z-index:-1;pointer-events:none}
 .ld-sec{margin-top:clamp(72px,14vh,120px)}
 .ld-eyebrow{display:inline-block;font-size:12px;font-weight:600;color:var(--muted)}
 .ld-sec-head h2{margin:10px 0 0;font-size:clamp(28px,3.8vw,44px);letter-spacing:-1.2px;line-height:1.1;font-weight:650;max-width:680px}
@@ -2127,7 +2144,6 @@ function buildLanding() {
       '<button class="ld-link" id="ldAuth"></button><button class="btn" id="ldAuth2"></button></div></nav>' +
 
       '<section class="ld-hero"><div class="ld-hero-copy">' +
-        '<span class="ld-kicker"><i></i>Aether Everyday runs without an account</span>' +
         '<h1>Ask it. <em>Then build with it.</em></h1>' +
         '<p>' + esc(WHY) + '</p>' +
         '<div class="ld-cta"><button class="btn" id="ldStart">Start chatting</button></div>' +
@@ -2190,7 +2206,7 @@ function buildLanding() {
 }
 
 /* Preview demo prompts. Illustration only: no fake answers are shown. */
-const DEMO_PROMPTS = ["Explain closures like I'm five.", "Refactor this loop into a map().", "Brainstorm a weekend side project.", "Why does this async call return undefined?"];
+const DEMO_PROMPTS = ["Draft a polite reply to this client email.", "Turn these meeting notes into action items.", "Plan a 3-day trip to Chiang Mai on a budget.", "Summarize this contract in plain English.", "Explain each line of my electricity bill."];
 let demoRun = 0;
 function startDemo() {
   const run = ++demoRun;
