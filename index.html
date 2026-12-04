@@ -384,6 +384,18 @@ button{-webkit-tap-highlight-color:transparent}
 .ld-demo-top span:nth-child(2){background:#ffc247;opacity:.9}
 .ld-demo-top span:nth-child(3){background:#3ddc84;opacity:.9}
 .ld-demo::before{content:"";position:absolute;inset:-12% -10%;background:radial-gradient(closest-side,rgba(139,124,246,.28),transparent);z-index:-1;pointer-events:none}
+.modal-card h3{margin:18px 0 4px;font-size:14px;font-weight:600;color:var(--text)}
+.policy-gate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--bg)}
+.pg-card{width:min(640px,100%);max-height:88vh;display:flex;flex-direction:column;border:1px solid var(--border-strong);border-radius:20px;background:var(--surface);overflow:hidden}
+.pg-body{flex:1;min-height:0;overflow-y:auto;padding:26px 28px}
+.pg-body h2{margin:0 0 6px;font-size:19px;letter-spacing:-.2px}
+.pg-body p{color:var(--muted);font-size:13.5px;line-height:1.65;margin:8px 0}
+.pg-body h3{margin:18px 0 4px;font-size:14px;font-weight:600;color:var(--text)}
+.pg-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 22px;border-top:1px solid var(--border)}
+.pg-check{display:flex;align-items:center;gap:9px;margin-right:auto;font-size:13px;color:var(--text);cursor:pointer}
+.pg-check input{width:16px;height:16px;accent-color:var(--text)}
+.pg-foot .btn:disabled{opacity:.35;cursor:default}
+.pg-hint{padding:0 22px 14px;font-size:12px;color:var(--faint)}
 .ld-sec{margin-top:clamp(72px,14vh,120px)}
 .ld-eyebrow{display:inline-block;font-size:12px;font-weight:600;color:var(--muted)}
 .ld-sec-head h2{margin:10px 0 0;font-size:clamp(28px,3.8vw,44px);letter-spacing:-1.2px;line-height:1.1;font-weight:650;max-width:680px}
@@ -447,7 +459,21 @@ button{-webkit-tap-highlight-color:transparent}
   .composer-wrap{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
   .hide-mobile{display:none}
   .message{gap:11px}
-  .model-menu{position:fixed;left:12px;right:12px;bottom:96px;width:auto}
+  .model-menu{position:fixed;left:12px;right:12px;bottom:calc(20px + env(safe-area-inset-bottom));width:auto;max-height:55vh;overflow-y:auto;padding:10px 10px 8px;border-radius:20px;border:1px solid var(--border-strong);background:var(--elev);box-shadow:0 -10px 40px rgba(0,0,0,.45),0 0 0 100vmax rgba(0,0,0,.5);animation:none}
+  .model-menu .model-option{padding:14px 12px;border-radius:12px}
+  .model-menu .model-option .mo-desc{font-size:12px}
+  .model-menu::before{content:"";display:block;width:36px;height:4px;border-radius:4px;background:var(--border-strong);margin:2px auto 10px}
+  .model-menu .model-option{margin-bottom:6px;border:1px solid var(--border-strong);background:var(--surface-2);border-radius:14px;min-height:58px}
+  .model-menu .model-option:last-child{margin-bottom:0}
+  .model-menu .model-option:active{background:var(--hover)}
+  .model-menu .model-option.active{border-color:var(--text);background:var(--hover)}
+  .model-menu .model-option .mo-check{opacity:0}
+  .model-menu .model-option{border-color:var(--border)}
+  .model-menu .model-option.active{border-color:rgba(139,124,246,.55);background:rgba(139,124,246,.12)}
+  .model-menu .model-option.active .mo-check{color:#c9c2ff}
+  body:has(.model-menu:not(.hidden)) .composer-wrap{visibility:hidden}
+  .model-menu,.model-menu *{visibility:visible}
+  .model-menu .model-option.active .mo-check{opacity:1}
   .table-wrap table{font-size:12px}
   .table-wrap th,.table-wrap td{padding:7px 10px;min-width:84px}
   .ld-wrap{padding:0 18px 48px}
@@ -1301,11 +1327,7 @@ function openModelInfo() {
 
 function openPolicy() {
     openModalShell();
-    modalContent.innerHTML = "<h2>Aether policy</h2>" +
-        "<p>Aether is an experimental AI project. Responses can be incorrect, incomplete, outdated, or misleading.</p>" +
-        "<p>Do not rely on Aether for medical, legal, financial, emergency, or other high-stakes decisions.</p>" +
-        "<p>This public beta runs on a personally hosted Aether server. Availability, performance, session persistence, and response quality may change without notice.</p>" +
-        "<p>Without an account you can talk to Aether Everyday. Log in or sign up to unlock the other models.</p>";
+    modalContent.innerHTML = POLICY_HTML;
 }
 
 /* ===================================================================
@@ -1518,18 +1540,18 @@ function addMessageElement(role, content, timestamp, model, isError, animate, im
 function renderWelcome() {
     const w = document.createElement("div"); w.className = "welcome";
     w.innerHTML = '<img class="hero-logo" src="./AetherIcon.png" alt=""><h1><span class="rot" id="welcomeText"></span></h1>' +
-        "<p>Ask Aether a question, work through an idea, or just start a conversation.</p>";
+        "<p>Write, plan, summarize or understand anything. Attach a file if it helps.</p>";
     chatArea.appendChild(w);
     startWelcomeRotation();
 }
 
 const WELCOME_LINES = [
-    "What can I help with?",
-    "Ready when you are.",
-    "What's on your mind?",
-    "Let's build something.",
-    "Ask me anything.",
-    "Got an idea? Let's hear it."
+    "What do you need done today?",
+    "Where should we start?",
+    "What can I help you finish?",
+    "Draft it, plan it, or make sense of it.",
+    "What's on your list?",
+    "Tell me what's getting in the way."
 ];
 let welcomeTimer = null;
 function stopWelcomeRotation() { if (welcomeTimer) { clearInterval(welcomeTimer); welcomeTimer = null; } }
@@ -2451,6 +2473,82 @@ window.onAuthChanged = async function () {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("landing") && modal.classList.contains("hidden")) enter(false); });
 window.addEventListener("storage", () => { refreshLanding(); refreshDailyButton(); });
 setInterval(() => { refreshLanding(); refreshDailyButton(); }, 60000);
+})();
+</script>
+<script>
+const POLICY_HTML = `
+        <h2>Aether policy</h2>
+        <p>Last updated 4 December 2026. This page explains what Aether is, how it works, and what to expect from it.</p>
+
+        <h3>What Aether is</h3>
+        <p>Aether is a public beta of an AI assistant. It can answer questions, help with writing and planning, read files you attach, and search the web. It is experimental, so replies can be wrong, incomplete or out of date.</p>
+
+        <h3>Using Aether as a guest</h3>
+        <p>You can chat with Aether Everyday without an account. Guest chats are kept only in this browser, so clearing your browser data deletes them.</p>
+
+        <h3>Accounts</h3>
+        <p>Logging in unlocks the other models and syncs your chats across devices. Your email address is used to sign in.</p>
+
+        <h3>What you send</h3>
+        <p>Your messages, attached images and attached files are sent to the Aether server so it can produce a reply. Don't share passwords, card numbers or other details you wouldn't want held on a server.</p>
+
+        <h3>Web sources</h3>
+        <p>When Aether searches the web, it lists the sources it used so you can check them. Those sites are run by their own owners, not by Aether.</p>
+
+        <h3>Important decisions</h3>
+        <p>Don't rely on Aether alone for medical, legal, financial or emergency decisions. Check important information with a qualified professional or the original source.</p>
+
+        <h3>Availability</h3>
+        <p>This public beta runs on a personally hosted server. Availability, speed, saved sessions and reply quality can change without notice.</p>
+    `;
+
+(() => {
+  const POLICY_VERSION = "2026-12-04";
+  const POLICY_KEY = "aether_policy_accepted_v1";
+  let accepted = false;
+  try { accepted = localStorage.getItem(POLICY_KEY) === POLICY_VERSION; } catch {}
+  if (accepted) return;
+
+  const gate = document.createElement("div");
+  gate.className = "policy-gate";
+  gate.setAttribute("role", "dialog");
+  gate.setAttribute("aria-modal", "true");
+  gate.innerHTML =
+    '<div class="pg-card">' +
+      '<div class="pg-body" id="pgBody" tabindex="0"></div>' +
+      '<div class="pg-foot">' +
+        '<label class="pg-check"><input type="checkbox" id="pgCheck"> I have read the Aether policy</label>' +
+        '<button class="btn" id="pgContinue" type="button" disabled>Continue</button>' +
+      '</div>' +
+      '<div class="pg-hint" id="pgHint">Scroll to the end of the policy to continue.</div>' +
+    '</div>';
+  document.body.appendChild(gate);
+
+  const body = gate.querySelector("#pgBody");
+  const check = gate.querySelector("#pgCheck");
+  const cont = gate.querySelector("#pgContinue");
+  const hint = gate.querySelector("#pgHint");
+  body.innerHTML = POLICY_HTML;
+
+  let readToEnd = false;
+  const update = () => {
+    cont.disabled = !(readToEnd && check.checked);
+    hint.textContent = !readToEnd ? "Scroll to the end of the policy to continue."
+      : !check.checked ? "Tick the box to confirm you have read it."
+      : "";
+  };
+  const checkEnd = () => {
+    readToEnd = body.scrollHeight - body.scrollTop - body.clientHeight <= 8;
+    update();
+  };
+  body.addEventListener("scroll", checkEnd, { passive: true });
+  check.addEventListener("change", update);
+  cont.addEventListener("click", () => {
+    try { localStorage.setItem(POLICY_KEY, POLICY_VERSION); } catch {}
+    gate.remove();
+  });
+  requestAnimationFrame(() => { checkEnd(); body.focus(); });
+  window.addEventListener("resize", checkEnd);
 })();
 </script>
 </body>
